@@ -22,8 +22,8 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-D7oiXiod.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C9RLFhMC.css">
+    <script type="module" crossorigin src="./assets/index-B6ZDZLrG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DwZ74jAM.css">
   </head>
   <body>
     <canvas id="game-canvas" aria-label="Back To The Race 3D Viewport"></canvas>
@@ -154,6 +154,8 @@
           <div class="pos-dist-stack">
             <div class="role-row">
               <span id="hud-role-badge" class="role-badge runner">RUNNER</span>
+              <span id="hud-heat-badge" class="heat-badge heat-1">HEAT 1</span>
+              <span id="hud-combo-badge" class="combo-badge hidden">x1</span>
             </div>
             <div class="pos-line">
               <span id="hud-pos-label" class="pos-label">POS.</span>
@@ -180,7 +182,7 @@
         </div>
       </div>
 
-      <!-- TOP-CENTER CLUSTER: Trapezoidal Nitro, Active EMP/Escape Bars, Stunt Stack -->
+      <!-- TOP-CENTER CLUSTER: Trapezoidal Nitro, Active Contract, EMP/Escape Bars, Stunt Stack -->
       <div class="hud-tc">
         <div id="nitro-shell" class="nitro-shell">
           <div class="nitro-trapezoid">
@@ -198,8 +200,22 @@
           </div>
         </div>
 
+        <div id="hud-contract-card" class="contract-card hidden">
+          <div class="contract-top">
+            <span id="hud-contract-title" class="contract-title">DRIFT ZONE</span>
+            <span id="hud-contract-time" class="contract-time">30s</span>
+          </div>
+          <div class="contract-track">
+            <div id="hud-contract-fill" class="contract-fill"></div>
+          </div>
+          <div class="contract-meta">
+            <span id="hud-contract-progress">0 / 120</span>
+            <span id="hud-contract-reward">+100 CR</span>
+          </div>
+        </div>
+
         <div id="emp-bar-wrap" class="status-bar-wrap emp-wrap hidden">
-          <div id="emp-bar-label" class="status-bar-label">EMP LOCK 0.0 / 8.0s</div>
+          <div id="emp-bar-label" class="status-bar-label">EMP LOCK 0.0 / 5.8s</div>
           <div class="status-bar-track">
             <div id="emp-bar-fill" class="status-bar-fill emp-fill"></div>
           </div>
