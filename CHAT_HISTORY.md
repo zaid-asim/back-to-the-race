@@ -2,7 +2,7 @@
 
 > **Synced Repository:** [`zaid-asim/back-to-the-race`](https://github.com/zaid-asim/back-to-the-race) (`origin/main`)  
 > **Live GitHub Pages URL:** [https://zaid-asim.github.io/back-to-the-race/](https://zaid-asim.github.io/back-to-the-race/)  
-> **Last Synced Commit:** `e637f8f` (`2026-12-27 16:04:13 UTC`) — *before this log commit*  
+> **Last Synced Commit:** `898625a` (`2026-12-27 16:09:30 UTC`) — *before this log commit*  
 > **Local Workspace:** `/home/antigravity/neo-kyoto-horizon` (source) & `/home/antigravity/neo-kyoto-horizon/dist` (git repo → `origin/main`)
 
 > [!NOTE]
@@ -97,6 +97,8 @@ Base artifact directory: `/home/antigravity/.gemini/jetski/brain/v1/default/jets
 | `9432805` | `2026-12-27 15:56:01` | LOCKDOWN overhaul: fix inverted terrain normals, compact 1km basin, Heat 1–5, car-vs-car collisions, speed/nitro rebalance, live contracts, combo, instanced world & animated props |
 | `427b49f` | `2026-12-27 15:57:31` | Update `CHAT_HISTORY.md`: complete core file/flow map, `9432805` verification & sync checklist |
 | `e637f8f` | `2026-12-27 16:04:13` | Perf surgery: batch static GLBs by material (5800→~200 draw calls), decimate trees 4–6× in Blender, right-size instances/traffic for 60 FPS |
+| `60f3e03` | `2026-12-27 16:04:52` | Update `CHAT_HISTORY.md`: append Perf Surgery milestone (`e637f8f`) & `dist` copy rule |
+| `898625a` | `2026-12-27 16:09:30` | Fix 8×-per-frame AI/collision/Rapier death spiral + throttle minimap + trim trees/rocks for fast FPS |
 
 ---
 
@@ -222,6 +224,16 @@ Verified directly across `blender/`, `src/`, and binary `.glb` assets prior to `
   3. **Right-Sized World Density for 60 FPS:** Adjusted `treeTarget` to **`90` / `180`**, `rockTarget` to **`48` / `96`**, `TRAFFIC_COUNT` to **`12`**, and thinned `grassTuft` scatter density.
 - **Reasoning Summary:** Merging static sub-meshes by material removes per-primitive CPU/WebGPU draw-call overhead with zero visual loss, while decimating distant/instanced trees and trimming off-screen density restores locked 60 FPS on desktop and smooth mobile play without sacrificing the compact high-action feel.
 - **Commit:** `e637f8f` (`427b49f..e637f8f main -> main`).
+
+### Milestone 10 — 8×-Per-Frame Death-Spiral Fix, Minimap Throttle & Instance Trim (`898625a`, `2026-12-27 16:09 UTC`)
+- **Root Cause:** `stepFixed()` ran AI, vehicle-to-vehicle collisions, Rapier3D stepping, economy, audio, and visuals inside the fixed-timestep accumulator loop — triggering up to **8× per rendered frame** under frame drops (a classic CPU death spiral).
+- **Fixes Applied (`898625a`):**
+  1. Renamed `stepFixed` → **`stepFrameLogic(rawDt)`** running AI, collisions, Rapier3D, economy, audio, and visuals **1× per frame**.
+  2. Substepped **ONLY `stepVehiclePhysics`**, capped at **max 4×** substeps per frame.
+  3. Throttled **`renderMinimap` to `20 Hz`**.
+  4. Trimmed **`treeTarget` to `54` / `110`** and **`rockTarget` to `32` / `64`** for consistently fast FPS.
+- **Reasoning Summary:** Isolating substepping strictly to lightweight player vehicle dynamics breaks the slow-frame feedback loop immediately, while 20 Hz radar redraws are visually indistinguishable from 60 Hz at a fraction of the 2D canvas cost.
+- **Commit:** `898625a` (`60f3e03..898625a main -> main`).
 
 ---
 
