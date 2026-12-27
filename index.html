@@ -2,16 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <title>Back To The Race</title>
     <meta
       name="description"
-      content="Sunlit Asphalt 9-inspired coastal & alpine hypercar racing game. Built with Blender 4.0, C99 PBR maps, and Three.js."
+      content="Sunlit coastal &amp; alpine hypercar lockdown pursuit, stealth free roam, and arcade racing game."
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23101319'/><path d='M6 24L13 8H20L15 16H24L12 25L15 18H8Z' fill='%23ff1f5a'/></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23101319'/><path d='M6 24L13 8H20L15 16H24L12 25L15 18H8Z' fill='%23ff174d'/></svg>"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,13 +22,16 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BDExRcWi.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-KUfasSel.css">
+    <script type="module" crossorigin src="./assets/index-CBGFb64u.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B2nbP0Qw.css">
   </head>
   <body>
     <canvas id="game-canvas" aria-label="Back To The Race 3D Viewport"></canvas>
     <div id="speed-lines" class="speed-lines" aria-hidden="true"></div>
     <div id="shockwave-vignette" class="shockwave-vignette" aria-hidden="true"></div>
+    <div id="stealth-vignette" class="edge-vignette stealth-vignette" aria-hidden="true"></div>
+    <div id="freeze-vignette" class="edge-vignette freeze-vignette" aria-hidden="true"></div>
+    <div id="emp-vignette" class="edge-vignette emp-vignette" aria-hidden="true"></div>
 
     <!-- Clean Motorsport Loading Overlay -->
     <div id="loading-screen" class="overlay loading-screen">
@@ -41,23 +47,42 @@
 
     <!-- Live Sunlit 3D Garage Showroom / Title Screen -->
     <div id="garage-screen" class="overlay garage-screen hidden">
-      <div class="garage-scrim"></div>
+      <div class="garage-scrim" aria-hidden="true"></div>
 
       <!-- Top Header -->
-      <div class="garage-top">
+      <header class="garage-top">
         <div class="garage-brand">
-          <div class="garage-kicker"><span></span>WORLD TOUR &bull; SEASON 01</div>
+          <div class="garage-kicker"><span></span>LOCKDOWN &bull; WORLD TOUR</div>
           <h1 class="garage-title">BACK TO THE <em>RACE</em></h1>
         </div>
         <div class="garage-top-right">
+          <span id="garage-credits" class="chip-tag chip-credits">320 CR</span>
           <span id="engine-badge" class="chip-tag">ENGINE: INIT...</span>
           <button id="btn-garage-audio" class="chip-btn" type="button" title="Toggle Audio (M)">SFX ON</button>
-          <span class="chip-tag">DRAG TO ORBIT</span>
+          <span class="chip-tag chip-orbit">DRAG TO ORBIT</span>
         </div>
-      </div>
+      </header>
 
-      <!-- Left Customization Rail (keeps sunlit car completely visible on center-right!) -->
+      <!-- Left Customization Rail (scrollable on mobile / 720p so car stays unobstructed) -->
       <aside class="garage-rail">
+        <div class="garage-section">
+          <div class="section-label">GAME MODE</div>
+          <div id="mode-selector" class="seg-grid seg-3">
+            <button type="button" class="seg-btn active" data-mode="lockdown">LOCKDOWN</button>
+            <button type="button" class="seg-btn" data-mode="free_roam">FREE ROAM</button>
+            <button type="button" class="seg-btn" data-mode="race">RACE</button>
+          </div>
+        </div>
+
+        <div id="role-section" class="garage-section">
+          <div class="section-label">FACTION ROLE</div>
+          <div id="role-selector" class="seg-grid seg-3">
+            <button type="button" class="seg-btn role-btn active" data-role="runner">RUNNER</button>
+            <button type="button" class="seg-btn role-btn" data-role="police">POLICE</button>
+            <button type="button" class="seg-btn role-btn" data-role="random">RANDOM</button>
+          </div>
+        </div>
+
         <div class="garage-section">
           <div class="section-label">SELECT HYPERCAR</div>
           <div id="car-selector" class="car-list"></div>
@@ -67,6 +92,11 @@
             <div class="stat-bar-row"><span>HANDLING</span><div class="stat-bar"><i id="stat-handling"></i></div><b id="stat-handling-val">92</b></div>
             <div class="stat-bar-row"><span>NITRO</span><div class="stat-bar"><i id="stat-nitro"></i></div><b id="stat-nitro-val">88</b></div>
           </div>
+        </div>
+
+        <div class="garage-section">
+          <div class="section-label">PERMANENT UPGRADES</div>
+          <div id="tune-upgrades" class="tune-grid"></div>
         </div>
 
         <div class="garage-section">
@@ -91,13 +121,14 @@
           <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE</span>
           <span><kbd>SPACE</kbd> DRIFT</span>
           <span><kbd>SHIFT</kbd> NITRO</span>
-          <span><kbd>T</kbd> TOUCHDRIVE</span>
+          <span><kbd>Q</kbd>/<kbd>E</kbd> GADGET</span>
+          <span><kbd>L</kbd> LIGHTS</span>
           <span><kbd>C</kbd> CAM</span>
           <span><kbd>P</kbd> PAUSE</span>
         </div>
         <div class="garage-actions">
-          <button id="btn-free-roam" class="btn-secondary" type="button"><span>FREE ROAM</span></button>
-          <button id="btn-start-race" class="btn-primary" type="button"><span>PLAY RACE</span></button>
+          <button id="btn-free-roam" class="btn-secondary" type="button"><span>QUICK ROAM</span></button>
+          <button id="btn-start-race" class="btn-primary" type="button"><span>START LOCKDOWN</span></button>
         </div>
       </div>
 
@@ -108,9 +139,9 @@
       </div>
     </div>
 
-    <!-- Pixel-Crisp Asphalt 9 In-Game HUD -->
+    <!-- Sunlit Motorsport Tactical In-Game HUD -->
     <div id="hud" class="hud hidden">
-      <!-- TOP-LEFT CLUSTER: Pause, POS. X/6, DIST. XX%, TouchDrive Toggle, Vertical Translucent Spline Minimap -->
+      <!-- TOP-LEFT CLUSTER: Pause, Role, Position/Dist, Stealth Eye, Circular Basin Radar -->
       <div class="hud-tl">
         <div class="tl-header">
           <button id="btn-pause" class="pause-square" type="button" aria-label="Pause (ESC / P)" title="Pause (ESC / P)">
@@ -121,9 +152,12 @@
           </button>
 
           <div class="pos-dist-stack">
+            <div class="role-row">
+              <span id="hud-role-badge" class="role-badge runner">RUNNER</span>
+            </div>
             <div class="pos-line">
-              <span class="pos-label">POS.</span>
-              <span id="hud-pos" class="pos-current">1</span><span class="pos-denom">/6</span>
+              <span id="hud-pos-label" class="pos-label">POS.</span>
+              <span id="hud-pos" class="pos-current">1</span><span id="hud-pos-denom" class="pos-denom">/6</span>
             </div>
             <div class="dist-line">
               <span class="dist-label">DIST.</span>
@@ -133,35 +167,55 @@
           </div>
         </div>
 
-        <button id="btn-touchdrive" class="td-badge td-off" type="button" title="Toggle TouchDrive Auto-Steer (T)">
-          <span class="td-dot"></span>
-          <span id="td-label">TOUCHDRIVE OFF</span>
-        </button>
+        <div id="hud-stealth-badge" class="stealth-badge hidden-stealth" role="status" aria-live="polite">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" />
+            <circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="stealth-text">HIDDEN</span>
+        </div>
 
         <div class="minimap-wrap">
-          <canvas id="minimap-canvas" width="144" height="218"></canvas>
+          <canvas id="minimap-canvas" width="156" height="156"></canvas>
         </div>
       </div>
 
-      <!-- TOP-CENTER CLUSTER: Iconic Trapezoidal Nitro Bar + Live Stunt Popups -->
+      <!-- TOP-CENTER CLUSTER: Trapezoidal Nitro, Active EMP/Escape Bars, Stunt Stack -->
       <div class="hud-tc">
-        <div id="nitro-shell" class="nitro-trapezoid">
-          <div class="nitro-track">
-            <div id="hud-nitro-fill" class="nitro-fill"></div>
-            <div class="nitro-divider d1"></div>
-            <div class="nitro-divider d2"></div>
-            <div id="nitro-perfect-zone" class="nitro-perfect-zone"></div>
+        <div id="nitro-shell" class="nitro-shell">
+          <div class="nitro-trapezoid">
+            <div class="nitro-track">
+              <div id="hud-nitro-fill" class="nitro-fill"></div>
+              <div class="nitro-divider d1"></div>
+              <div class="nitro-divider d2"></div>
+              <div id="nitro-perfect-zone" class="nitro-perfect-zone"></div>
+            </div>
+            <div id="nitro-glow-bar" class="nitro-glow-bar"></div>
           </div>
-          <div id="nitro-glow-bar" class="nitro-glow-bar"></div>
+          <div class="nitro-meta">
+            <span id="nitro-state-label">NITRO</span>
+            <span id="nitro-pct">100%</span>
+          </div>
         </div>
-        <div class="nitro-meta">
-          <span id="nitro-state-label">NITRO</span>
-          <span id="nitro-pct">100%</span>
+
+        <div id="emp-bar-wrap" class="status-bar-wrap emp-wrap hidden">
+          <div id="emp-bar-label" class="status-bar-label">EMP LOCK 0.0 / 8.0s</div>
+          <div class="status-bar-track">
+            <div id="emp-bar-fill" class="status-bar-fill emp-fill"></div>
+          </div>
         </div>
+
+        <div id="escape-bar-wrap" class="status-bar-wrap escape-wrap hidden">
+          <div id="escape-bar-label" class="status-bar-label">JAILBREAK 0.0 / 10.0s</div>
+          <div class="status-bar-track">
+            <div id="escape-bar-fill" class="status-bar-fill escape-fill"></div>
+          </div>
+        </div>
+
         <div id="stunt-stack" class="stunt-stack"></div>
       </div>
 
-      <!-- TOP-RIGHT CLUSTER: Micro KM/H + Massive Italic Speed, Crimson-Pink Timer Pill, Stacked Objectives -->
+      <!-- TOP-RIGHT CLUSTER: Speed, Gear, Timer, CR Economy, Surface Pill, Objectives, Utilities -->
       <div class="hud-tr">
         <div class="speed-hero">
           <div class="speed-meta-col">
@@ -171,90 +225,215 @@
           <div id="hud-speed" class="speed-massive">0</div>
         </div>
 
-        <div id="timer-pill" class="timer-pill">00:00.000</div>
+        <div class="telemetry-row">
+          <div id="hud-surface-pill" class="surface-pill asphalt">ASPHALT</div>
+          <div id="hud-cr-pill" class="cr-pill">
+            <span id="hud-credits" class="cr-val">320 CR</span>
+            <span id="hud-cr-rate" class="cr-rate">+2.5/s</span>
+          </div>
+          <div id="timer-pill" class="timer-pill">06:00</div>
+        </div>
 
         <div id="objectives-list" class="objectives-list"></div>
 
         <div class="tr-utility-bar">
           <button id="btn-hud-cam" class="mini-chip" type="button" title="Switch Camera (C)">CAM</button>
-          <button id="btn-hud-weather" class="mini-chip" type="button" title="Switch Lighting (E)">TIME</button>
+          <button id="btn-hud-steer" class="mini-chip" type="button" title="Cycle Steering Mode">WHEEL</button>
+          <button id="btn-hud-weather" class="mini-chip" type="button" title="Switch Lighting">TIME</button>
           <button id="btn-hud-audio" class="mini-chip" type="button" title="Toggle Audio (M)">SFX</button>
           <span id="hud-fps" class="mini-chip fps-chip">60</span>
         </div>
       </div>
 
-      <!-- Center Countdown / Big Event Banner -->
+      <!-- Center Countdown / Event Banner -->
       <div id="center-banner" class="center-banner hidden"></div>
 
-      <!-- Active Drift Indicator (Bottom-Center, shows only when drifting) -->
+      <!-- Active Drift Indicator -->
       <div id="drift-pill" class="drift-pill hidden">
         <span class="drift-tag">DRIFT</span>
         <strong id="drift-meters">0m</strong>
         <span id="drift-score" class="drift-pts">+0</span>
       </div>
 
-      <!-- BOTTOM-LEFT: Big Mobile Steering Pads (Left / Right) + Brake/Drift -->
-      <div class="touch-left-cluster">
-        <div class="touch-steer-row">
-          <button
-            id="btn-touch-left"
-            class="corner-btn corner-steer"
-            type="button"
-            aria-label="Steer Left (A)"
-          >
-            <svg viewBox="0 0 36 36" width="32" height="32" fill="currentColor" aria-hidden="true">
+      <!-- Contextual World Interaction Prompts (above bottom controls) -->
+      <div class="world-prompts">
+        <button id="btn-escape-gate" class="ctx-prompt escape-prompt hidden" type="button">
+          <span>HOLD 10s ESCAPE</span>
+        </button>
+        <button id="btn-pit-shop" class="ctx-prompt pit-prompt hidden" type="button">
+          <span>PIT SHOP</span>
+        </button>
+      </div>
+
+      <!-- BOTTOM-LEFT DRIVING CLUSTER: Steering Mode (Wheel / Slider / Buttons) + Lights/Stealth -->
+      <div class="drive-left">
+        <div
+          id="steer-wheel-wrap"
+          class="steer-mode-panel steer-wheel-wrap"
+          role="slider"
+          aria-label="Steering Wheel"
+          aria-valuemin="-100"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="steer-wheel-disc" class="steer-wheel-disc">
+            <svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <linearGradient id="wheelRimGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3c4556" />
+                  <stop offset="50%" stop-color="#19202c" />
+                  <stop offset="100%" stop-color="#0f141c" />
+                </linearGradient>
+                <linearGradient id="wheelSpokeGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e7ecf4" />
+                  <stop offset="100%" stop-color="#8b95a7" />
+                </linearGradient>
+              </defs>
+              <!-- Outer rim shadow -->
+              <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(0,0,0,0.42)" stroke-width="14" />
+              <!-- Brushed alloy spokes -->
+              <path d="M16 56 L50 61 L50 68 L18 66 Z" fill="url(#wheelSpokeGrad)" />
+              <path d="M104 56 L70 61 L70 68 L102 66 Z" fill="url(#wheelSpokeGrad)" />
+              <path d="M54 68 L66 68 L64 106 L56 106 Z" fill="url(#wheelSpokeGrad)" />
+              <!-- Rim grip ring -->
+              <circle cx="60" cy="60" r="48" fill="none" stroke="url(#wheelRimGrad)" stroke-width="11.5" />
+              <circle cx="60" cy="60" r="53.5" fill="none" stroke="rgba(255,255,255,0.46)" stroke-width="1.3" />
+              <circle cx="60" cy="60" r="42.5" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+              <!-- High-contrast crimson 12 o'clock centering stripe -->
+              <rect x="56" y="6.5" width="8" height="11.5" rx="2" fill="#ff174d" stroke="#ffffff" stroke-width="0.9" />
+              <!-- Side thumb grip notches -->
+              <path d="M14 48 A48 48 0 0 0 14 72" fill="none" stroke="rgba(255,207,36,0.6)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M106 48 A48 48 0 0 1 106 72" fill="none" stroke="rgba(255,207,36,0.6)" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Center hub boss -->
+              <circle cx="60" cy="60" r="14.5" fill="#151b26" stroke="rgba(255,255,255,0.6)" stroke-width="1.8" />
+              <circle cx="60" cy="60" r="6" fill="#ff174d" />
+            </svg>
+          </div>
+          <span id="steer-deg" class="steer-deg">0&deg;</span>
+        </div>
+
+        <div id="steer-slider-wrap" class="steer-mode-panel steer-slider-wrap hidden" aria-label="Steering Slider">
+          <div class="steer-slider-track">
+            <span class="steer-slider-center"></span>
+            <div id="steer-slider-thumb" class="steer-slider-thumb"></div>
+          </div>
+          <span class="steer-slider-hint">SLIDE STEER</span>
+        </div>
+
+        <div id="steer-btns-wrap" class="steer-mode-panel steer-btns-wrap hidden">
+          <button id="btn-touch-left" class="ctrl-btn corner-steer" type="button" aria-label="Steer Left (A)">
+            <svg viewBox="0 0 36 36" width="30" height="30" fill="currentColor" aria-hidden="true">
               <path d="M23 7L10 18l13 11V7z" />
             </svg>
           </button>
-          <button
-            id="btn-touch-right"
-            class="corner-btn corner-steer"
-            type="button"
-            aria-label="Steer Right (D)"
-          >
-            <svg viewBox="0 0 36 36" width="32" height="32" fill="currentColor" aria-hidden="true">
+          <button id="btn-touch-right" class="ctrl-btn corner-steer" type="button" aria-label="Steer Right (D)">
+            <svg viewBox="0 0 36 36" width="30" height="30" fill="currentColor" aria-hidden="true">
               <path d="M13 7l13 11-13 11V7z" />
             </svg>
           </button>
         </div>
-        <button
-          id="btn-touch-drift"
-          class="corner-btn corner-drift"
-          type="button"
-          aria-label="Brake / Drift (Space)"
-          title="Brake / Drift (Space)"
-        >
-          <svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="18" cy="18" r="10" />
-            <circle cx="18" cy="18" r="3.2" fill="currentColor" stroke="none" />
-            <path d="M5.5 11.5 A14 14 0 0 0 5.5 24.5" stroke-width="2.8" />
-            <path d="M30.5 11.5 A14 14 0 0 1 30.5 24.5" stroke-width="2.8" />
+
+        <button id="btn-lights" class="ctrl-btn lights-pill on" type="button" aria-label="Toggle Headlights / Stealth (L)" title="Headlights / Stealth (L)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 6C8.5 6 5 8.7 5 12s3.5 6 8 6V6z" fill="currentColor" fill-opacity="0.24" />
+            <path d="M16 8l4-1.5M16 12h4.5M16 16l4 1.5" />
           </svg>
-          <span class="corner-sub">DRIFT</span>
+          <span class="lights-text">LIGHTS</span>
         </button>
       </div>
 
-      <!-- BOTTOM-RIGHT: Translucent Circular Nitro Bottle Icon Button -->
-      <button
-        id="btn-touch-nitro"
-        class="corner-btn corner-nitro"
-        type="button"
-        aria-label="Nitro Boost (Shift)"
-        title="Nitro Boost (Shift)"
-      >
-        <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="14.5" y="4" width="7" height="4" rx="1.2" fill="currentColor" stroke="none" />
-          <path d="M15 8h6l2.8 4.2A4 4 0 0 1 24.5 14.5V28a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3V14.5a4 4 0 0 1 .7-2.3L15 8z" />
-          <path d="M18 15.5l-2.4 5h2.4l-1.2 4.8 4-5.6h-2.5l1.3-4.2z" fill="currentColor" stroke="none" />
-        </svg>
-        <span class="corner-sub">NITRO</span>
-      </button>
+      <!-- BOTTOM-RIGHT PEDALS & TACTICAL CLUSTER -->
+      <div class="drive-right">
+        <div class="gadget-row">
+          <button id="btn-gadget-1" class="ctrl-btn gadget-btn ready" type="button" title="Tactical Gadget 1 (Q)">
+            <span id="gadget-1-label" class="gadget-label">CRYO</span>
+            <small id="gadget-1-meta" class="gadget-meta">RDY</small>
+          </button>
+          <button id="btn-gadget-2" class="ctrl-btn gadget-btn ready" type="button" title="Tactical Gadget 2 (E)">
+            <span id="gadget-2-label" class="gadget-label">DECOY</span>
+            <small id="gadget-2-meta" class="gadget-meta">RDY</small>
+          </button>
+          <button
+            id="btn-touch-drift"
+            class="ctrl-btn tac-circle corner-drift"
+            type="button"
+            aria-label="Handbrake / Drift (Space)"
+            title="Drift (Space)"
+          >
+            <svg viewBox="0 0 36 36" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="18" r="10" />
+              <circle cx="18" cy="18" r="3" fill="currentColor" stroke="none" />
+              <path d="M5.5 11.5 A14 14 0 0 0 5.5 24.5" stroke-width="2.8" />
+              <path d="M30.5 11.5 A14 14 0 0 1 30.5 24.5" stroke-width="2.8" />
+            </svg>
+            <span class="corner-sub">DRIFT</span>
+          </button>
+          <button
+            id="btn-touch-nitro"
+            class="ctrl-btn tac-circle corner-nitro"
+            type="button"
+            aria-label="Nitro Boost (Shift)"
+            title="Nitro Boost (Shift)"
+          >
+            <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="14.5" y="4" width="7" height="4" rx="1.2" fill="currentColor" stroke="none" />
+              <path d="M15 8h6l2.8 4.2A4 4 0 0 1 24.5 14.5V28a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3V14.5a4 4 0 0 1 .7-2.3L15 8z" />
+              <path d="M18 15.5l-2.4 5h2.4l-1.2 4.8 4-5.6h-2.5l1.3-4.2z" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="corner-sub">NITRO</span>
+          </button>
+        </div>
+
+        <div class="pedal-row">
+          <button id="btn-brake" class="ctrl-btn pedal-btn pedal-brake" type="button" aria-label="Brake / Reverse (S)">
+            <span class="pedal-treads" aria-hidden="true"></span>
+            <b class="pedal-title">BRK / R</b>
+            <small class="pedal-sub">STOP</small>
+          </button>
+          <button id="btn-gas" class="ctrl-btn pedal-btn pedal-gas" type="button" aria-label="Throttle Gas (W)">
+            <span class="pedal-treads" aria-hidden="true"></span>
+            <b class="pedal-title">GAS</b>
+            <small class="pedal-sub">GO</small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sector-4 Detention Prison Interactive Overlay (populated by src/ui/prisonOverlay.js) -->
+    <div id="prison-overlay" class="overlay modal-screen prison-overlay hidden"></div>
+
+    <!-- Mid-Round Perk Draft Modal -->
+    <div id="perk-modal" class="overlay modal-screen hidden">
+      <div class="modal-card perk-card-modal">
+        <div class="modal-kicker"><span></span>TACTICAL UPGRADE DRAFT</div>
+        <h2 class="modal-title">CHOOSE <span>ONE PERK</span></h2>
+        <div class="perk-card-grid">
+          <div id="perk-choices" class="perk-choices"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Field Pit Shop Modal -->
+    <div id="pit-modal" class="overlay modal-screen hidden">
+      <div class="modal-card pit-card">
+        <div class="pit-head">
+          <div>
+            <div class="modal-kicker"><span></span>SERVICE BAY</div>
+            <h2 class="modal-title">PIT <span>SHOP</span></h2>
+          </div>
+          <div id="pit-credits" class="pit-credits">320 CR</div>
+        </div>
+        <div id="pit-shop-list" class="pit-shop-list"></div>
+        <div class="modal-actions">
+          <button id="btn-pit-close" class="btn-secondary" type="button"><span>RETURN TO TRACK</span></button>
+        </div>
+      </div>
     </div>
 
     <!-- Pause Modal (ESC / P / Pause button) -->
     <div id="pause-modal" class="overlay modal-screen hidden">
       <div class="modal-card">
-        <div class="modal-kicker"><span></span>RACE PAUSED</div>
+        <div class="modal-kicker"><span></span>GAME PAUSED</div>
         <h2 id="pause-track-name" class="modal-title">RIVIERA CANYON &amp; TUNNEL</h2>
         <div class="modal-actions">
           <button id="btn-pause-resume" class="btn-primary" type="button"><span>RESUME</span></button>
@@ -262,16 +441,16 @@
           <button id="btn-pause-garage" class="btn-ghost" type="button"><span>GARAGE</span></button>
         </div>
         <div class="modal-toggles">
-          <button id="btn-pause-td" class="chip-btn" type="button">TOUCHDRIVE OFF</button>
+          <button id="btn-pause-steer" class="chip-btn" type="button">STEER: WHEEL</button>
           <button id="btn-pause-audio" class="chip-btn" type="button">SFX ON</button>
         </div>
       </div>
     </div>
 
-    <!-- Finish Podium Screen -->
+    <!-- Finish / Match Result Screen -->
     <div id="finish-modal" class="overlay modal-screen hidden">
       <div class="modal-card podium-card">
-        <div class="modal-kicker"><span></span>RACE COMPLETE</div>
+        <div id="finish-kicker" class="modal-kicker"><span></span>MATCH COMPLETE</div>
         <div class="podium-header">
           <div class="podium-rank"><span id="finish-pos">1</span><small id="finish-ord">ST</small></div>
           <div class="podium-meta">
@@ -280,14 +459,14 @@
           </div>
         </div>
         <div class="podium-stats">
-          <div class="p-stat"><span>AIR TIME</span><strong id="fin-air">0.0s</strong></div>
-          <div class="p-stat"><span>DRIFT DIST.</span><strong id="fin-drift">0m</strong></div>
-          <div class="p-stat"><span>SMASHED</span><strong id="fin-smash">0</strong></div>
-          <div class="p-stat"><span>KNOCKDOWNS</span><strong id="fin-ko">0</strong></div>
+          <div class="p-stat"><span id="fin-stat-1-lbl">AIR TIME</span><strong id="fin-stat-1">0.0s</strong></div>
+          <div class="p-stat"><span id="fin-stat-2-lbl">DRIFT DIST.</span><strong id="fin-stat-2">0m</strong></div>
+          <div class="p-stat"><span id="fin-stat-3-lbl">SMASHED</span><strong id="fin-stat-3">0</strong></div>
+          <div class="p-stat"><span id="fin-stat-4-lbl">KNOCKDOWNS</span><strong id="fin-stat-4">0</strong></div>
         </div>
         <div id="finish-objectives" class="podium-objectives"></div>
         <div class="modal-actions">
-          <button id="btn-fin-retry" class="btn-primary" type="button"><span>RACE AGAIN</span></button>
+          <button id="btn-fin-retry" class="btn-primary" type="button"><span>PLAY AGAIN</span></button>
           <button id="btn-fin-next" class="btn-secondary" type="button"><span>NEXT TRACK</span></button>
           <button id="btn-fin-garage" class="btn-ghost" type="button"><span>GARAGE</span></button>
         </div>
