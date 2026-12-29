@@ -1,0 +1,256 @@
+{
+  "source": "Poly Haven API (https://api.polyhaven.com)",
+  "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+  "resolution": "1k",
+  "optimized_jpeg": true,
+  "hdris": {
+    "golden_coast": {
+      "asset_id": "citrus_orchard_road_puresky",
+      "description": "Warm golden sunlit sky with soft scattered clouds",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/citrus_orchard_road_puresky",
+      "file": "/hdr/golden_coast.hdr",
+      "bytes": 1317344,
+      "header_verified": "#?RADIANCE"
+    },
+    "noon_clear": {
+      "asset_id": "kloofendal_48d_partly_cloudy_puresky",
+      "description": "Bright blue daylight sky with crisp white clouds",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "file": "/hdr/noon_clear.hdr",
+      "bytes": 1435119,
+      "header_verified": "#?RADIANCE"
+    },
+    "alpine_crisp": {
+      "asset_id": "pizzo_pernice_puresky",
+      "description": "Crisp high-altitude pale blue alpine sky",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/pizzo_pernice_puresky",
+      "file": "/hdr/alpine_crisp.hdr",
+      "bytes": 1164240,
+      "header_verified": "#?RADIANCE"
+    },
+    "amber_dusk": {
+      "asset_id": "belfast_sunset_puresky",
+      "description": "Warm natural amber sunset/dusk sky (no purple neon)",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/belfast_sunset_puresky",
+      "file": "/hdr/amber_dusk.hdr",
+      "bytes": 1190247,
+      "header_verified": "#?RADIANCE"
+    }
+  },
+  "textures": {
+    "asphalt": {
+      "asset_id": "asphalt_02",
+      "description": "Clean realistic granular asphalt road surface",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/asphalt_02",
+      "files": {
+        "albedo": {
+          "polyhaven_map": "Diffuse",
+          "file": "/textures/cc0/asphalt/albedo.jpg",
+          "bytes": 361914,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "polyhaven_map": "nor_gl",
+          "file": "/textures/cc0/asphalt/normal.jpg",
+          "bytes": 557157,
+          "width": 1024,
+          "height": 1024
+        },
+        "rough": {
+          "polyhaven_map": "Rough",
+          "file": "/textures/cc0/asphalt/rough.jpg",
+          "bytes": 233798,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    },
+    "cliff_rock": {
+      "asset_id": "rock_face_03",
+      "description": "Stratified coastal/alpine rock cliff face",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/rock_face_03",
+      "files": {
+        "albedo": {
+          "polyhaven_map": "Diffuse",
+          "file": "/textures/cc0/cliff_rock/albedo.jpg",
+          "bytes": 217612,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "polyhaven_map": "nor_gl",
+          "file": "/textures/cc0/cliff_rock/normal.jpg",
+          "bytes": 410595,
+          "width": 1024,
+          "height": 1024
+        },
+        "rough": {
+          "polyhaven_map": "Rough",
+          "file": "/textures/cc0/cliff_rock/rough.jpg",
+          "bytes": 137219,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    },
+    "grass": {
+      "asset_id": "leafy_grass",
+      "description": "Mediterranean/alpine meadow grass ground",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/leafy_grass",
+      "files": {
+        "albedo": {
+          "polyhaven_map": "Diffuse",
+          "file": "/textures/cc0/grass/albedo.jpg",
+          "bytes": 320451,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "polyhaven_map": "nor_gl",
+          "file": "/textures/cc0/grass/normal.jpg",
+          "bytes": 590109,
+          "width": 1024,
+          "height": 1024
+        },
+        "rough": {
+          "polyhaven_map": "Rough",
+          "file": "/textures/cc0/grass/rough.jpg",
+          "bytes": 78245,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    },
+    "gravel": {
+      "asset_id": "gravel_road",
+      "description": "Packed dirt and gravel off-road path",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/gravel_road",
+      "files": {
+        "albedo": {
+          "polyhaven_map": "Diffuse",
+          "file": "/textures/cc0/gravel/albedo.jpg",
+          "bytes": 126268,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "polyhaven_map": "nor_gl",
+          "file": "/textures/cc0/gravel/normal.jpg",
+          "bytes": 333420,
+          "width": 1024,
+          "height": 1024
+        },
+        "rough": {
+          "polyhaven_map": "Rough",
+          "file": "/textures/cc0/gravel/rough.jpg",
+          "bytes": 62032,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    },
+    "concrete": {
+      "asset_id": "cracked_concrete_wall",
+      "description": "Weathered concrete for prison, tunnel, and retaining walls",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/cracked_concrete_wall",
+      "files": {
+        "albedo": {
+          "polyhaven_map": "Diffuse",
+          "file": "/textures/cc0/concrete/albedo.jpg",
+          "bytes": 303171,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "polyhaven_map": "nor_gl",
+          "file": "/textures/cc0/concrete/normal.jpg",
+          "bytes": 299444,
+          "width": 1024,
+          "height": 1024
+        },
+        "rough": {
+          "polyhaven_map": "Rough",
+          "file": "/textures/cc0/concrete/rough.jpg",
+          "bytes": 114168,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    },
+    "snow": {
+      "asset_id": "snow_02",
+      "description": "Fresh sunlit alpine snow",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/snow_02",
+      "files": {
+        "albedo": {
+          "polyhaven_map": "Diffuse",
+          "file": "/textures/cc0/snow/albedo.jpg",
+          "bytes": 124633,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "polyhaven_map": "nor_gl",
+          "file": "/textures/cc0/snow/normal.jpg",
+          "bytes": 444571,
+          "width": 1024,
+          "height": 1024
+        },
+        "rough": {
+          "polyhaven_map": "Rough",
+          "file": "/textures/cc0/snow/rough.jpg",
+          "bytes": 42268,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    },
+    "bark": {
+      "asset_id": "pine_bark",
+      "description": "Realistic furrowed pine bark",
+      "license": "CC0 1.0 Universal (Public Domain) via Poly Haven (https://polyhaven.com/license)",
+      "source_url": "https://polyhaven.com/a/pine_bark",
+      "files": {
+        "albedo": {
+          "polyhaven_map": "Diffuse",
+          "file": "/textures/cc0/bark/albedo.jpg",
+          "bytes": 193309,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "polyhaven_map": "nor_gl",
+          "file": "/textures/cc0/bark/normal.jpg",
+          "bytes": 430248,
+          "width": 1024,
+          "height": 1024
+        },
+        "rough": {
+          "polyhaven_map": "Rough",
+          "file": "/textures/cc0/bark/rough.jpg",
+          "bytes": 88077,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    }
+  },
+  "totals": {
+    "raw_bytes": 22230019,
+    "saved_bytes": 10575659,
+    "saved_mb": 10.09,
+    "hdri_count": 4,
+    "texture_set_count": 7
+  }
+}

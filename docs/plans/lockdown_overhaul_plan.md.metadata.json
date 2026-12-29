@@ -1,0 +1,6 @@
+{
+  "summary":  "Master overhaul plan for Back To The Race — LOCKDOWN covering the 3 parallel audit findings: fixing inverted 100%-downward terrain normals & FrontSide culling, adding real car-vs-car collision & cleanup of invisible colliders, rebalancing speed (~240/350 km/h) & passive nitro regen (4%/s), compacting the map to a high-action ~1.0 km basin (~2.8 km loop), escalating Heat 1–5 police squad (2→5 units + Heavy Rammers + Roadblocks + Heli spotlight), live rotating contracts every 30s, combo multiplier, TSL multi-biome terrain splatting, instanced forest/grass/barriers, animated world life, and cinematic chase camera upgrades.",
+  "updatedAt":  "2026-12-27T15:47:43.331918965Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

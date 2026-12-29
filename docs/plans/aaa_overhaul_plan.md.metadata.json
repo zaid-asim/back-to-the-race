@@ -1,0 +1,6 @@
+{
+  "summary":  "Root-cause engineering audit and complete AAA overhaul plan for Back To The Race covering: (1) Eliminating physics jitter & camera shaking via proper render interpolation + smooth spring camera, (2) Real solid ramp incline collisions & Blender-crafted cones/barrels/bottles, (3) Fixing Police AI circling/donuts with proper waypoint/road-graph pursuit navigation, (4) Sculpted Blender terrain + real CC0 scanned PBR textures & HDRI skies from Poly Haven / ambientCG, and (5) Upgrading Police Interceptor & hero cars.",
+  "updatedAt":  "2026-12-27T14:10:37.325103236Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
